@@ -73,12 +73,13 @@ const BlogSection = () => {
                 "
               >
                 {/* Image */}
-                <div className="relative aspect-[16/10] overflow-hidden bg-bg-light">
+                <div className="relative aspect-[2000/840] overflow-hidden bg-bg-light">
                   <img
                     src={resolveImageUrl(blog.image)}
                     alt={blog.title}
+                    loading="lazy"
                     className="
-                      w-full h-full object-cover
+                      w-full h-full object-cover object-center
                       transition-transform
                       duration-500
                       group-hover:scale-[1.03]

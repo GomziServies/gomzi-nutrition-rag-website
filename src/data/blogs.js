@@ -11,7 +11,7 @@ export const blogs = [
 
     desc: "Compare protein content, digestion, lactose, taste, and price to find the right whey for your goals.",
 
-    image: "/images/blog-1.webp",
+    image: "production/files/FILE-GOMZI-Isolate-vs-Concentrate-2000x840-8c61c280-4707-4880-a382-b7caa482abf2.png",
 
     slug: "whey-protein-isolate-vs-concentrate",
 
@@ -170,7 +170,7 @@ export const blogs = [
 
     desc: "Confused about daily protein needs? Here's what ICMR's official RDA actually says, how it changes if you're active, and what a dietitian recommends.",
 
-    image: "/images/blog-2.webp",
+    image: "production/files/FILE-India-specific-protein-guide-with-GOMZI-foods-f885fc60-9aa5-4325-94eb-7858f9121bbf.png",
 
     slug: "how-much-protein-do-you-need-per-day-india",
 
@@ -371,7 +371,7 @@ export const blogs = [
     title:
       "Losing Muscle on GLP-1 Weight Loss Drugs? Here's the Protein Fix Indian Users Are Missing",
     desc: "On Ozempic or a GLP-1 weight-loss plan? Learn why muscle loss happens, how much protein you actually need, and which Gomzi Supplement protein fits your routine.",
-    image: "/images/blog-3.webp",
+    image: "production/files/FILE-GOMZI-GLP1-Protein-2000x840-885b4dc1-1a9d-4f98-bd6e-06cf9306b5ac.png",
     slug: "protein-for-glp1-weight-loss-muscle-preservation",
     metaTitle:
       "Losing Muscle on GLP-1 Weight Loss Drugs? The Protein Fix You Need | Gomzi Supplement",
