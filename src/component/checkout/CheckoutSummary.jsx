@@ -6,6 +6,7 @@ import { useState, useEffect } from "react";
 import { checkCouponCode } from "../../api/product.api";
 import useBranding from "../../content/useBranding";
 import { getCartPricingLines } from "../../services/cartPricing.service";
+import { getCouponDiscount } from "../../services/couponPricing.service";
 
 import CartGymAccessOffer from "../common/GymAccessOffer";
 
@@ -107,31 +108,8 @@ export default function CheckoutSummary({ coupon, setCoupon }) {
   let couponDiscount = 0;
 
   if (coupon) {
-    const isScoped =
-      coupon.scope === "SPECIFIC_PRODUCTS" &&
-      Array.isArray(coupon.applicable_products) &&
-      coupon.applicable_products.length > 0;
-
-    const applicableSet = isScoped
-      ? new Set(coupon.applicable_products.map((id) => String(id)))
-      : null;
-
-    // Line-item eligible base sum
-    const eligibleTotal = getCartPricingLines(items).reduce((sum, item) => {
-      const pId = String(item.product_id);
-      if (!isScoped || applicableSet.has(pId)) {
-        return sum + item.unit_price * item.quantity;
-      }
-      return sum;
-    }, 0);
-
-    if (coupon.discount_type === "percent") {
-      couponDiscount = (eligibleTotal * Number(coupon.discount || 0)) / 100;
-    } else if (coupon.discount_type === "fixed" || coupon.discount_type === "rupees") {
-      couponDiscount = Math.min(Number(coupon.discount || 0), eligibleTotal);
-    }
-
-    couponDiscount = Math.min(couponDiscount, total);
+    // Per-product discount % from the coupon (e.g. Whey 10%, Creatine 15%).
+    couponDiscount = Math.min(getCouponDiscount(coupon, getCartPricingLines(items)), total);
   }
 
   const finalTotal = total - couponDiscount;

@@ -1,0 +1,16 @@
+{
+	"folders": [
+		{
+			"path": "../../../gomzi-nutrition-rag-admin"
+		},
+		{
+			"path": "../../../gomzi-nutrition-rag-api"
+		},
+		{
+			"path": "../.."
+		}
+	],
+	"settings": {
+		"liveServer.settings.multiRootWorkspaceName": "gomzi-nutrition-rag-api"
+	}
+}
