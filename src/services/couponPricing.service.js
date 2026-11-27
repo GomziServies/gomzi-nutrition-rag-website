@@ -1,5 +1,5 @@
 // Mirrors the API's coupon pricing (src/helpers/coupon-pricing.js) so the checkout preview
-// matches what the server charges. Each selected product can have its own discount %.
+// matches what the server charges. Each selected product can have its own discount.
 
 const FLAT_TYPES = new Set(["flat", "fixed", "rupees"]);
 const idOf = (value) => (value == null ? "" : String(value?._id ?? value));
@@ -9,9 +9,9 @@ export function getCouponDiscount(coupon, lines) {
   if (!coupon) return 0;
 
   const rules = new Map(
-    (Array.isArray(coupon.product_rules) ? coupon.product_rules : []).map((rule) => [
+    (Array.isArray(coupon.product_discounts) ? coupon.product_discounts : []).map((rule) => [
       idOf(rule.product_id),
-      Number(rule.discount_percent) || 0,
+      rule,
     ]),
   );
   const applicable = new Set([
@@ -20,19 +20,20 @@ export function getCouponDiscount(coupon, lines) {
   ]);
   const scoped = coupon.scope === "SPECIFIC_PRODUCTS" && applicable.size > 0;
 
-  const eligible = lines.filter((line) => !scoped || applicable.has(idOf(line.product_id)));
-  const eligibleTotal = eligible.reduce((sum, line) => sum + line.unit_price * line.quantity, 0);
-
-  if (FLAT_TYPES.has(String(coupon.discount_type || "").toLowerCase())) {
-    return round2(Math.min(Number(coupon.discount) || 0, eligibleTotal));
-  }
-
-  const fallbackPercent = Number(coupon.discount) || 0;
   return round2(
-    eligible.reduce((sum, line) => {
+    lines.reduce((sum, line) => {
       const id = idOf(line.product_id);
-      const percent = rules.has(id) ? rules.get(id) : fallbackPercent;
-      return sum + (line.unit_price * line.quantity * percent) / 100;
+      if (scoped && !applicable.has(id)) return sum;
+
+      const rule = rules.get(id);
+      const type = String(rule?.discount_type || coupon.discount_type || "percent").toLowerCase();
+      const value = Number(rule?.discount ?? coupon.discount) || 0;
+      const lineTotal = line.unit_price * line.quantity;
+
+      if (FLAT_TYPES.has(type)) {
+        return sum + Math.min(value * Math.max(1, Number(line.quantity) || 1), lineTotal);
+      }
+      return sum + (lineTotal * value) / 100;
     }, 0),
   );
 }

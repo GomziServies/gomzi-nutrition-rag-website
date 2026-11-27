@@ -20,6 +20,12 @@ const Wrapper = () => {
   const contact = useContactDetails();
   const isRestoringRef = useRef(false);
 
+  // Remember which partner sent the visitor without applying a coupon automatically.
+  useEffect(() => {
+    const partnerRef = new URLSearchParams(location.search).get("partner_ref")?.trim().toUpperCase();
+    if (/^[A-Z0-9_-]{2,40}$/.test(partnerRef || "")) localStorage.setItem("rag_partner_ref", partnerRef);
+  }, [location.search]);
+
   // Global capture for ANY product card / product link clicks across the app.
   // Synchronously captures exact scroll position at the moment of click before navigation starts.
   useEffect(() => {

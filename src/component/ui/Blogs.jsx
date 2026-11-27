@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { blogs as staticBlogs } from "../../data/blogs";
 import { getBlogsApi } from "../../api/blog.api";
 import { resolveImageUrl } from "./BlogDetail";
+import { sortBlogsNewestFirst } from "../../utils/blogSorting";
 
 const BlogSection = () => {
   const [blogList, setBlogList] = useState(staticBlogs);
@@ -51,7 +52,7 @@ const BlogSection = () => {
 
         {/* Blog Grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-6">
-          {blogList.map((blog) => (
+          {sortBlogsNewestFirst(blogList).map((blog) => (
             <Link
               key={blog.id || blog._id || blog.slug}
               to={`/blog/${blog.slug}`}

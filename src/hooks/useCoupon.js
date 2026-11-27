@@ -6,29 +6,16 @@ export default function useCoupon() {
   const [coupon, setCoupon] = useState(null);
 
   useEffect(() => {
-    try {
-      const storedCoupon = localStorage.getItem(STORAGE_KEY);
-
-      if (storedCoupon) {
-        setCoupon(JSON.parse(storedCoupon));
-      }
-    } catch (error) {
-      console.error("Failed to load coupon:", error);
-      localStorage.removeItem(STORAGE_KEY);
-    }
+    // Remove coupons cached by older builds. Discounts must be explicitly applied
+    // by the customer during the current checkout.
+    localStorage.removeItem(STORAGE_KEY);
   }, []);
 
   const saveCoupon = (couponData) => {
-    try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(couponData));
-      setCoupon(couponData);
-    } catch (error) {
-      console.error("Failed to save coupon:", error);
-    }
+    setCoupon(couponData);
   };
 
   const clearCoupon = () => {
-    localStorage.removeItem(STORAGE_KEY);
     setCoupon(null);
   };
 

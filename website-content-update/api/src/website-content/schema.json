@@ -841,6 +841,13 @@
       "type": "text",
       "default": "\" applied successfully"
     },
+    "component.checkout.CheckoutSummary.text.c3812fc4acb8": {
+      "source": "src/component/checkout/CheckoutSummary.jsx",
+      "group": "Checkout / Checkout Summary",
+      "label": "Remove",
+      "type": "text",
+      "default": "Remove"
+    },
     "component.checkout.CheckoutSummary.text.dea8335b6cd3": {
       "source": "src/component/checkout/CheckoutSummary.jsx",
       "group": "Checkout / Checkout Summary",
@@ -3741,7 +3748,7 @@
       "type": "text",
       "default": "Further Reading"
     },
-    "component.ui.Blogs.section.9dcbe7e30f0b": {
+    "component.ui.Blogs.section.0b0fc3be2ee8": {
       "source": "src/component/ui/Blogs.jsx",
       "group": "Website sections / Blogs",
       "label": "Show section: The Gomzi Journal",
@@ -5282,12 +5289,12 @@
       "type": "text",
       "default": "Coupon "
     },
-    "component.ui.Products.text.3cde05a79850": {
+    "component.ui.Products.text.033eefff7069": {
       "source": "src/component/ui/Products.jsx",
       "group": "Website sections / Products",
-      "label": "applied",
+      "label": "available",
       "type": "text",
-      "default": " applied"
+      "default": " available"
     },
     "component.ui.Products.text.3b2e8119b6fc": {
       "source": "src/component/ui/Products.jsx",
@@ -5296,12 +5303,12 @@
       "type": "text",
       "default": " — "
     },
-    "component.ui.Products.text.c839b64c3427": {
+    "component.ui.Products.text.973a806f8e69": {
       "source": "src/component/ui/Products.jsx",
       "group": "Website sections / Products",
-      "label": "Valid on all products. It is applied automatically at checkout.",
+      "label": "Valid on all products. Enter this code at checkout to receive the discount.",
       "type": "text",
-      "default": "Valid on all products. It is applied automatically at checkout."
+      "default": "Valid on all products. Enter this code at checkout to receive the discount."
     },
     "component.ui.Products.text.0a8e3b19e024": {
       "source": "src/component/ui/Products.jsx",
@@ -5380,7 +5387,7 @@
       "type": "text",
       "default": "Product categories"
     },
-    "component.ui.Products.section.c58dd5735ce8": {
+    "component.ui.Products.section.28f2938a9ca2": {
       "source": "src/component/ui/Products.jsx",
       "group": "Website sections / Products",
       "label": "Show section: Price Range",
@@ -5401,7 +5408,7 @@
       "type": "text",
       "default": "Price Range"
     },
-    "component.ui.Products.section.75193490ae2f": {
+    "component.ui.Products.section.86a107af29e1": {
       "source": "src/component/ui/Products.jsx",
       "group": "Website sections / Products",
       "label": "Show section: Customer Rating",
@@ -5422,7 +5429,7 @@
       "type": "text",
       "default": "Customer Rating"
     },
-    "component.ui.Products.section.1d0311dd873d": {
+    "component.ui.Products.section.b4136fc1b08a": {
       "source": "src/component/ui/Products.jsx",
       "group": "Website sections / Products",
       "label": "Show section: Flavours",

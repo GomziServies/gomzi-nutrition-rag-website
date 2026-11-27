@@ -330,7 +330,7 @@ const ProductsGrid = ({ pageData }) => {
             >
               <div className="min-w-0">
                 <p className="text-sm font-black text-text">
-                  Coupon <span className="font-mono text-primary">{couponLink.coupon.coupon_code}</span> applied
+                  Coupon <span className="font-mono text-primary">{couponLink.coupon.coupon_code}</span> available
                   {" — "}
                   {couponLink.coupon.discount_type === "percent"
                     ? `${couponLink.coupon.discount}% off`
@@ -338,8 +338,8 @@ const ProductsGrid = ({ pageData }) => {
                 </p>
                 <p className="mt-0.5 text-xs text-stone-500">
                   {couponLink.applicableIds
-                    ? `Valid on the ${filteredProducts.length} product${filteredProducts.length === 1 ? "" : "s"} below. It is applied automatically at checkout.`
-                    : "Valid on all products. It is applied automatically at checkout."}
+                    ? `Valid on the ${filteredProducts.length} product${filteredProducts.length === 1 ? "" : "s"} below. Enter this code at checkout to receive the discount.`
+                    : "Valid on all products. Enter this code at checkout to receive the discount."}
                 </p>
               </div>
               {couponLink.applicableIds && (

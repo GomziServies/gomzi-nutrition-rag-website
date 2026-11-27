@@ -156,6 +156,8 @@ const useCheckout = (coupon) => {
       }
 
       payload.coupon_id = coupon?._id ? [coupon._id] : [];
+      const partnerRef = String(localStorage.getItem("rag_partner_ref") || "").trim().toUpperCase();
+      if (/^[A-Z0-9_-]{2,40}$/.test(partnerRef)) payload.partner_ref = partnerRef;
       const result = await createOrder(payload);
       if (!result.success) {
         errorToast(result.message);

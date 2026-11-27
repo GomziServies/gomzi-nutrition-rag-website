@@ -1,12 +1,10 @@
 import { useEffect, useMemo, useState } from "react";
 import { checkCouponCode } from "../api/product.api";
 
-const STORAGE_KEY = "checkout_coupon";
-
 /**
  * Handles a shared referral link such as /gomzi-supplement?coupon_code=ABC10.
- * Validates the code, remembers it so checkout applies it automatically, and exposes the
- * product ids the coupon is limited to (null when it applies to every product).
+ * Validates the code for product discovery only. Customers must still enter and apply
+ * the coupon themselves at checkout.
  */
 export default function useCouponLink(couponCode) {
   const code = (couponCode || "").trim();
@@ -31,13 +29,6 @@ export default function useCouponLink(couponCode) {
         if (cancelled) return;
         const data = res?.data?.data || null;
         setCoupon(data);
-        if (data) {
-          try {
-            localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
-          } catch (storageError) {
-            console.error("Failed to remember coupon:", storageError);
-          }
-        }
       })
       .catch((err) => {
         if (cancelled) return;

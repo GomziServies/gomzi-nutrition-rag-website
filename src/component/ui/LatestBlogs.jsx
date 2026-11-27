@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { blogs as staticBlogs } from "../../data/blogs";
 import { getBlogsApi } from "../../api/blog.api";
+import { sortBlogsNewestFirst } from "../../utils/blogSorting";
 import { resolveImageUrl } from "./BlogDetail";
 import Hookheading from "../common/Hookheading";
 
@@ -21,9 +22,7 @@ export default function LatestBlogs() {
   }, []);
 
   // Sort by latest date and get top 3
-  const latestBlogs = [...blogList]
-    .sort((a, b) => new Date(b.date || b.createdAt || 0) - new Date(a.date || a.createdAt || 0))
-    .slice(0, 3);
+  const latestBlogs = sortBlogsNewestFirst(blogList).slice(0, 3);
 
   return (
     <section className="bg-white py-10 md:py-14">

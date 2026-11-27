@@ -53,7 +53,7 @@ function CartItem({ item }) {
   );
 }
 
-export default function CheckoutSummary({ coupon, setCoupon }) {
+export default function CheckoutSummary({ coupon, setCoupon, clearCoupon }) {
   const branding = useBranding();
   const { items } = useCart();
   const [discountCode, setDiscountCode] = useState("");
@@ -160,9 +160,10 @@ export default function CheckoutSummary({ coupon, setCoupon }) {
         </button>
       </form>
       {coupon && (
-        <p className="mt-2 text-sm text-green-600">
-          Coupon "{coupon.coupon_code}" applied successfully
-        </p>
+        <div className="mt-2 flex items-center justify-between gap-3 text-sm text-green-600">
+          <p>Coupon "{coupon.coupon_code}" applied successfully</p>
+          <button type="button" className="font-semibold text-red-600 hover:underline" onClick={() => { clearCoupon?.(); setDiscountCode(""); }}>Remove</button>
+        </div>
       )}
 
       {couponError && (
