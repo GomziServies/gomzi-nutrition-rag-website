@@ -6,7 +6,16 @@ import { isLocalApiUrl } from './src/config/api-url.js'
 
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), '')
-  const target = env.VITE_API_URL?.trim() || 'http://localhost:3005'
+  const target = env.VITE_API_URL?.trim() || (mode === 'production' ? '' : 'http://localhost:3005')
+  if (mode === 'production') {
+    for (const [name, value] of [['VITE_API_URL', target], ['VITE_SITE_URL', env.VITE_SITE_URL?.trim()]]) {
+      let url
+      try { url = new URL(value) } catch { throw new Error(`${name} must be a valid public HTTPS URL for production.`) }
+      if (url.protocol !== 'https:' || isLocalApiUrl(value) || /REPLACE_WITH_/i.test(value)) {
+        throw new Error(`${name} must be a public HTTPS URL for production; localhost and placeholders are not allowed.`)
+      }
+    }
+  }
   const proxy = isLocalApiUrl(target) ? {
     '/api': {
       target,

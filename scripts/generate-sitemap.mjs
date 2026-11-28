@@ -2,13 +2,15 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { loadEnv } from "vite";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const projectRoot = path.resolve(__dirname, "..");
 const outputPath = path.resolve(projectRoot, "public", "sitemap.xml");
+const productionEnv = loadEnv("production", projectRoot, "");
 
-const SITE_URL = (process.env.VITE_SITE_URL || "https://ragnutrition.in").replace(/\/$/, "");
+const SITE_URL = (process.env.VITE_SITE_URL || productionEnv.VITE_SITE_URL || "https://ragnutrition.in").replace(/\/$/, "");
 const today = new Date().toISOString().split("T")[0];
 
 // Fallback catalog in case database / API is unreachable during offline build
@@ -51,7 +53,8 @@ const STATIC_BLOGS = [
 ];
 
 async function fetchFromApi(endpoint) {
-  const apiUrl = process.env.VITE_API_URL || "http://localhost:3005";
+  const apiUrl = process.env.VITE_API_URL || productionEnv.VITE_API_URL;
+  if (!apiUrl || /REPLACE_WITH_|localhost|127\.0\.0\.1/i.test(apiUrl)) return null;
   try {
     const controller = new AbortController();
     const timeout = setTimeout(() => controller.abort(), 2000);

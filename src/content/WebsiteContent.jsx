@@ -7,6 +7,8 @@ const ContentContext = createContext({ get: createContentReader() });
 export function WebsiteContentProvider({ children, initialValues = {} }) {
   const [values, setValues] = useState(initialValues);
   useEffect(() => {
+    if (import.meta.env.VITE_WEBSITE_CONTENT_ENABLED !== 'true') return undefined;
+
     const controller = new AbortController();
     let busy = false;
     let lastVersion;
