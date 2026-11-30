@@ -1,6 +1,6 @@
 import { getProductImageUrl } from "../../data/homeProducts";
 import { FiShoppingBag } from "react-icons/fi";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import useCart from "../../hooks/useCart";
 import { useState, useEffect } from "react";
 import { checkCouponCode } from "../../api/product.api";
@@ -58,6 +58,7 @@ export default function CheckoutSummary({ coupon, setCoupon, clearCoupon }) {
   const { items } = useCart();
   const [discountCode, setDiscountCode] = useState("");
   const [couponError, setCouponError] = useState("");
+  const [eligibleCouponCode, setEligibleCouponCode] = useState("");
   const [couponLoading, setCouponLoading] = useState(false);
   const navigate = useNavigate();
   const totalItems = items.reduce((sum, item) => sum + item.quantity, 0);
@@ -81,9 +82,11 @@ export default function CheckoutSummary({ coupon, setCoupon, clearCoupon }) {
     try {
       setCouponLoading(true);
       setCouponError("");
+      setEligibleCouponCode("");
 
+      const enteredCode = discountCode.trim().toUpperCase();
       const data = await checkCouponCode({
-        coupon_code: discountCode.trim(),
+        coupon_code: enteredCode,
         products: getCartPricingLines(items).map((i) => ({
           product_id: i.product_id,
         })),
@@ -93,8 +96,16 @@ export default function CheckoutSummary({ coupon, setCoupon, clearCoupon }) {
       setCoupon(couponData);
     } catch (error) {
       setCoupon(null);
-
-      setCouponError(error?.response?.data?.message || "Invalid coupon code");
+      const errData = error?.response?.data;
+      const rawMsg = errData?.message || "Invalid coupon code";
+      const isScopedError = Boolean(errData?.data?.applicable_products?.length) || /valid for selected products/i.test(rawMsg);
+      if (isScopedError) {
+        setEligibleCouponCode(discountCode.trim().toUpperCase());
+        setCouponError("This coupon is only valid for selected products:");
+      } else {
+        setEligibleCouponCode("");
+        setCouponError(rawMsg);
+      }
     } finally {
       setCouponLoading(false);
     }
@@ -147,6 +158,7 @@ export default function CheckoutSummary({ coupon, setCoupon, clearCoupon }) {
             }
 
             setCouponError("");
+            setEligibleCouponCode("");
           }}
           placeholder="Discount code or gift card"
           className="flex-1 px-4 py-3 border border-gray-300 rounded-lg text-sm bg-white outline-none focus:border-gray-500"
@@ -167,7 +179,20 @@ export default function CheckoutSummary({ coupon, setCoupon, clearCoupon }) {
       )}
 
       {couponError && (
-        <p className="mt-2 text-sm text-red-500">{couponError}</p>
+        <p className="mt-2 text-sm text-red-500">
+          {couponError}
+          {eligibleCouponCode && (
+            <>
+              {" "}
+              <Link
+                to={`/gomzi-supplement/rag?coupon_code=${encodeURIComponent(eligibleCouponCode)}&partner_ref=${encodeURIComponent(eligibleCouponCode)}`}
+                className="font-semibold text-primary underline hover:text-hover"
+              >
+                See all eligible products
+              </Link>
+            </>
+          )}
+        </p>
       )}
 
       <div className="border-t border-gray-300 mt-6 pt-5 space-y-3">

@@ -77,12 +77,14 @@ const RATING_OPTIONS = [
   { id: "3", label: "3★ & above", min: 3 },
 ];
 
-const ProductsGrid = ({ pageData }) => {
+const ProductsGrid = ({ categorySlug, pageData }) => {
   const navigate = useNavigate();
   const [searchParams, setSearchParams] = useSearchParams();
+  const isRagOnly = categorySlug === "rag";
 
   // Search and Filter Params
   const selectedBrand = (searchParams.get("brand") || searchParams.get("company") || "").trim();
+  const effectiveBrand = isRagOnly ? "Gomzi Nutrition" : selectedBrand;
   const search = searchParams.get("search") || "";
   const category = searchParams.get("category") || "";
   const selectedPriceRange = searchParams.get("priceRange") || "";
@@ -116,7 +118,7 @@ const ProductsGrid = ({ pageData }) => {
     limit: 2000,
     search,
     category: activeCategory,
-    company: selectedBrand,
+    company: effectiveBrand,
     ...(sortConfig[sortBy] || {}),
   });
   const loading = productsLoading || couponLink.loading;
@@ -296,6 +298,15 @@ const ProductsGrid = ({ pageData }) => {
       behavior: "smooth",
     });
 
+    if (isRagOnly) {
+      setSearchParams(
+        updateCatalogFilters(searchParams, {
+          category: categoryName === "All Products" ? "" : categoryName,
+        })
+      );
+      return;
+    }
+
     if (categoryName === "All Products") {
       navigate(categoryUrlWithFilters("/gomzi-supplement", searchParams));
       return;
@@ -463,6 +474,7 @@ const ProductsGrid = ({ pageData }) => {
             sortBy={sortBy}
             sortOptions={sortOptions}
             brandFilters={brandFilters}
+            hideBrand={isRagOnly}
             onCategoryChange={handleCategorySelect}
             onBrandChange={(brand) => setSearchParams(updateCatalogFilters(searchParams, { brand }))}
             onPriceChange={(priceRange) =>
@@ -594,7 +606,7 @@ const ProductsGrid = ({ pageData }) => {
             </div>
 
             {/* 2. BRANDS FILTER */}
-            {brandPanel}
+            {!isRagOnly && brandPanel}
 
             {/* 3. PRICE RANGE FILTER */}
             <section aria-label="Price filters" className="bg-white rounded-2xl border border-border p-4 sm:p-5 shadow-2xs">

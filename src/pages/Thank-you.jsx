@@ -1,6 +1,5 @@
 import { Link, useNavigate } from "react-router-dom";
 import PageLoading from "../component/PageLoading";
-import { GymAccessOffer } from "../component/common/GymAccessOffer";
 import Confetti from "react-confetti";
 import { useEffect, useState } from "react";
 import { getOrdersApi, getRazorpayOrderApi } from "../api/order.api";
@@ -125,8 +124,6 @@ export default function ThankYou() {
           </div>
           {order.status === "PENDING" && <button type="button" className="site-button mt-4" onClick={() => setRefresh((value) => value + 1)}>Check payment status</button>}
         </div>
-
-        {order.status === "SUCCESS" && <GymAccessOffer offer={order.notes?.gym_access_offer} confirmed />}
 
         {/* Summary */}
         <div className="mt-8 site-surface p-6">

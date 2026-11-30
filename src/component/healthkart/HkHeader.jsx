@@ -37,6 +37,8 @@ import {
   handleQuickAddToCart,
 } from "../../data/homeProducts";
 
+const RAG_HREF = "/gomzi-supplement/rag";
+
 const PRIMARY_LINKS = [
   { label: "Home", to: "/" },
   { label: "Shop", to: "/gomzi-supplement" },
@@ -46,9 +48,25 @@ const PRIMARY_LINKS = [
   { label: "About Us", to: "/about" },
   { label: "Blogs", to: "/blog" },
   { label: "Contact Us", to: "/contact-us" },
+  { label: "RAG", to: RAG_HREF, highlight: true },
 ];
 
 function NavigationLink({ link, mobile = false, onClick }) {
+  if (link.highlight) {
+    return (
+      <Link
+        to={link.to}
+        onClick={onClick}
+        className={
+          mobile
+            ? "block rounded-lg px-3 py-2.5 font-bold bg-primary text-white hover:bg-hover transition-colors shadow-xs"
+            : "inline-flex items-center px-3.5 py-1 rounded-full bg-primary text-white font-bold hover:bg-hover transition-colors shadow-xs"
+        }
+      >
+        {link.label}
+      </Link>
+    );
+  }
   const linkClass = isActive => mobile
     ? `block rounded-lg px-3 py-2.5 font-medium transition-colors ${isActive ? "bg-[#faf2ed] text-primary" : "text-stone-800 hover:bg-stone-50"}`
     : `hover:text-primary transition-colors ${isActive ? "text-primary" : "text-stone-700"}`;

@@ -21,6 +21,20 @@ const extraCategories = {
 };
 
 function getCategoryPage(slug, queryCategory, categories, categoryConfig) {
+  if (slug === "rag" && !queryCategory) {
+    return {
+      ...categoryConfig.default,
+      slug: "rag",
+      category: "",
+      tag: "RAG EXCLUSIVE RANGE",
+      heading: "SHOP GOMZI.",
+      seo: {
+        ...categoryConfig.default.seo,
+        title: "RAG | Gomzi Nutrition Supplements",
+        description: "Shop authentic Gomzi Nutrition supplements — whey protein, creatine, pre-workout, mass gainers and wellness essentials.",
+      },
+    };
+  }
   const backendCategory = categories.find(item => item.slug === slug);
   const category = queryCategory || extraCategories[slug] || backendCategory?.title;
   const configured = categoryConfig[slug] || Object.values(categoryConfig).find(item => category && item.category?.toLowerCase() === category.toLowerCase());
@@ -43,7 +57,7 @@ const Allproducts = () => {
 
   const selectedCategory = searchParams.get("category") || "";
 
-  const needsCategory = Boolean(categorySlug && !selectedCategory && !categoryConfig[categorySlug] && !extraCategories[categorySlug]);
+  const needsCategory = Boolean(categorySlug && categorySlug !== "rag" && !selectedCategory && !categoryConfig[categorySlug] && !extraCategories[categorySlug]);
   const { categories, loading, error, retry } = useCategories({ enabled: needsCategory });
   if (shouldShowShopCategorySections(categorySlug, searchParams) && searchParams.get("view") === "sections") return <>
     <SEO title={categoryConfig.default.seo.title} description={categoryConfig.default.seo.description} />

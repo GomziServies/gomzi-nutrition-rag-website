@@ -14,6 +14,7 @@ const TITLES = {
 export function MobileFilterButtons({
   category,
   brand,
+  hideBrand = false,
   price,
   flavour,
   rating,
@@ -30,7 +31,7 @@ export function MobileFilterButtons({
 
   const items = [
     { key: "category", label: "Category", value: category || "All Products", isFiltered: isCategoryFiltered },
-    { key: "brand", label: "Brand", value: brand || "All Brands", isFiltered: isBrandFiltered },
+    ...(!hideBrand ? [{ key: "brand", label: "Brand", value: brand || "All Brands", isFiltered: isBrandFiltered }] : []),
     { key: "price", label: "Price", value: price ? (price === "under-999" ? "<₹999" : price) : "All", isFiltered: isPriceFiltered },
     { key: "flavour", label: "Flavour", value: flavour || "All", isFiltered: isFlavourFiltered },
     { key: "rating", label: "Rating", value: rating ? `${rating}★+` : "All", isFiltered: isRatingFiltered },
@@ -74,6 +75,7 @@ export default function MobileCatalogFilters({
   categories = [],
   selectedCategory,
   selectedBrand,
+  hideBrand = false,
   selectedPriceRange = "",
   priceOptions = [],
   selectedFlavour = "",
@@ -313,6 +315,7 @@ export default function MobileCatalogFilters({
       <MobileFilterButtons
         category={selectedCategory}
         brand={selectedBrand}
+        hideBrand={hideBrand}
         price={selectedPriceRange}
         flavour={selectedFlavour}
         rating={selectedRating}

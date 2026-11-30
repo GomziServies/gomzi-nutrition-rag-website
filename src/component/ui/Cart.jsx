@@ -1,11 +1,11 @@
-import { useState } from "react";
-import { getProductImageUrl } from "../../data/homeProducts";
+import { useMemo, useState } from "react";
+import { getProductImageUrl, handleQuickAddToCart } from "../../data/homeProducts";
 import { CartSkeleton } from "../common/LoadingSkeletons";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import useCart from "../../hooks/useCart";
 import LoginModal from "../auth/LoginModal";
 import useAuth from "../../hooks/useAuth";
-import CartGymAccessOffer from "../common/GymAccessOffer";
+import useProducts from "../../hooks/useProducts";
 
 const ProductImg = ({ src, alt, bg, label, className }) => {
   const [err, setErr] = useState(false);
@@ -31,7 +31,29 @@ export default function Cart() {
   const navigate = useNavigate();
   const { items, loading, error, fetchCart, deleteItem, cartId, changeQuantity } = useCart();
   const [showLogin, setShowLogin] = useState(false);
+  const [addingSuggestionId, setAddingSuggestionId] = useState(null);
   const { isAuthenticated, fetchProfile } = useAuth();
+  const { products: suggestedRaw } = useProducts({
+    page: 1,
+    limit: 8,
+    company: "Gomzi Nutrition",
+    sort: "rating",
+    sortOrder: "desc",
+  });
+  const cartProductIds = useMemo(
+    () => new Set(items.map((item) => String(item._id || item.item_id || ""))),
+    [items],
+  );
+  const suggestedProducts = useMemo(
+    () => suggestedRaw.filter((p) => !cartProductIds.has(String(p._id))).slice(0, 4),
+    [suggestedRaw, cartProductIds],
+  );
+  const handleAddSuggestion = async (product) => {
+    setAddingSuggestionId(product._id);
+    await handleQuickAddToCart(product, isAuthenticated);
+    await fetchCart(false);
+    setAddingSuggestionId(null);
+  };
   const totalQty = items.reduce((s, i) => s + i.quantity, 0);
   const subtotal = items.reduce(
     (sum, item) => sum + item.quantity * (item.discountPrice || 0),
@@ -109,9 +131,10 @@ export default function Cart() {
         </div> */}
 
         {/* ══ MAIN CONTAINER ══ */}
-        <div className="flex flex-col lg:flex-row gap-8 xl:gap-12 py-6 sm:py-8">
-          {/* ════ LEFT - Cart Items ════ */}
-          <div className="site-surface flex-1 min-w-0 p-4 sm:p-6">
+        <div className="flex flex-col lg:flex-row lg:items-start gap-8 xl:gap-12 py-6 sm:py-8">
+          {/* ════ LEFT - Cart Items & Suggestions ════ */}
+          <div className="flex-1 min-w-0 space-y-6">
+          <div className="site-surface p-4 sm:p-6">
             {/* Heading */}
             <div className="flex items-center gap-3 mb-4">
               <h1 className="font-toma font-bold text-xl sm:text-2xl text-text">
@@ -246,6 +269,89 @@ export default function Cart() {
             </div>
           </div>
 
+          {suggestedProducts.length > 0 && (
+            <section aria-label="Recommended products" className="site-surface p-4 sm:p-6">
+              <div className="flex items-center justify-between gap-3 mb-4">
+                <div>
+                  <h2 className="font-toma font-bold text-lg sm:text-xl text-text">
+                    Recommended for you
+                  </h2>
+                  <p className="text-xs text-text-light mt-0.5">
+                    Add more Gomzi Nutrition essentials to your order
+                  </p>
+                </div>
+                <Link
+                  to="/gomzi-supplement/rag"
+                  className="text-xs font-bold text-primary hover:underline whitespace-nowrap"
+                >
+                  View all →
+                </Link>
+              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
+                {suggestedProducts.map((product) => {
+                  const mrp = Number(product.price || 0);
+                  const salePrice = Number(product.discountPrice ?? product.price ?? 0);
+                  const isAdding = addingSuggestionId === product._id;
+                  return (
+                    <div
+                      key={product._id}
+                      className="flex items-center gap-3 p-3 rounded-xl border border-border bg-bg-light/50 hover:border-primary/40 transition-colors"
+                    >
+                      <Link
+                        to={`/product/${product.slug || product._id}`}
+                        className="shrink-0 w-16 h-16 rounded-lg bg-white border border-border/70 p-1 flex items-center justify-center overflow-hidden"
+                      >
+                        <img
+                          src={getProductImageUrl(product.displayImages || product.display_image || product.images?.[0] || product.image)}
+                          alt={product.name}
+                          className="w-full h-full object-contain"
+                          onError={(e) => {
+                            e.currentTarget.onerror = null;
+                            e.currentTarget.src = "/images/product-placeholder.webp";
+                          }}
+                        />
+                      </Link>
+                      <div className="flex-1 min-w-0">
+                        <Link
+                          to={`/product/${product.slug || product._id}`}
+                          className="font-toma text-sm font-semibold text-text hover:text-primary line-clamp-1 block"
+                        >
+                          {product.name}
+                        </Link>
+                        {product.flavour && (
+                          <p className="text-[11px] text-text-light truncate">
+                            {product.flavour}
+                          </p>
+                        )}
+                        <div className="flex items-center justify-between gap-2 mt-1.5">
+                          <div className="flex items-baseline gap-1.5">
+                            <span className="font-toma font-extrabold text-sm text-primary">
+                              ₹{salePrice.toLocaleString("en-IN")}
+                            </span>
+                            {mrp > salePrice && (
+                              <span className="text-[11px] text-text-light line-through">
+                                ₹{mrp.toLocaleString("en-IN")}
+                              </span>
+                            )}
+                          </div>
+                          <button
+                            type="button"
+                            onClick={() => handleAddSuggestion(product)}
+                            disabled={isAdding}
+                            className="px-3 py-1.5 rounded-lg bg-primary hover:bg-hover text-white text-xs font-bold transition-colors cursor-pointer disabled:opacity-60"
+                          >
+                            {isAdding ? "Adding..." : "+ Add"}
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            </section>
+          )}
+          </div>
+
           {/* ════ RIGHT - Order Summary ════ */}
           <div className="w-full lg:w-[380px] xl:w-[410px] shrink-0">
             <div className="site-surface p-4 sm:p-6 lg:sticky lg:top-48">
@@ -275,8 +381,6 @@ export default function Cart() {
                   </span>
                 </div>
               </div>
-
-              <CartGymAccessOffer />
 
               <div className="flex items-center gap-2 mb-5">
                 <Stars filled={5} />

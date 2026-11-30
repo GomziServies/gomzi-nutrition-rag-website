@@ -14,8 +14,6 @@ import {
 } from "../services/product.service";
 import { syncGuestCart } from "../utils/syncGuestCart";
 
-import useGymAccessOffer from "../hooks/useGymAccessOffer";
-
 export const CartContext = createContext(null);
 
 export const CartProvider = ({ children }) => {
@@ -26,7 +24,6 @@ export const CartProvider = ({ children }) => {
   const [cartId, setCartId] = useState("");
   const [cartIds, setCartIds] = useState([]);
 
-  const gymAccess = useGymAccessOffer(items);
   const requestId = useRef(0);
   const fetchCart = useCallback(
     async (showLoading = true) => {
@@ -198,7 +195,6 @@ export const CartProvider = ({ children }) => {
         deleteItem,
         changeQuantity,
         clearCart,
-        gymAccess,
       }}
     >
       {children}
