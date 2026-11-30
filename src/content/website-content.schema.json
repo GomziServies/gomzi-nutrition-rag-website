@@ -848,6 +848,13 @@
       "type": "text",
       "default": "Remove"
     },
+    "component.checkout.CheckoutSummary.text.2f39d122638a": {
+      "source": "src/component/checkout/CheckoutSummary.jsx",
+      "group": "Checkout / Checkout Summary",
+      "label": "See all eligible products",
+      "type": "text",
+      "default": "See all eligible products"
+    },
     "component.checkout.CheckoutSummary.text.dea8335b6cd3": {
       "source": "src/component/checkout/CheckoutSummary.jsx",
       "group": "Checkout / Checkout Summary",
@@ -1698,7 +1705,7 @@
       "type": "text",
       "default": "Purchased: "
     },
-    "component.healthkart.HkFlashDeals.section.0ee372d0a0fe": {
+    "component.healthkart.HkFlashDeals.section.d2675c478d2c": {
       "source": "src/component/healthkart/HkFlashDeals.jsx",
       "group": "Home / Flash Deals",
       "label": "Show section: Flash Deals & Just Launched",
@@ -2411,46 +2418,6 @@
       "label": "Inquire / Claim via WhatsApp",
       "type": "text",
       "default": "Inquire / Claim via WhatsApp"
-    },
-    "component.healthkart.HkHeader.data.PRIMARY_LINKS": {
-      "source": "src/component/healthkart/HkHeader.jsx",
-      "group": "Global / Navigation and header",
-      "label": "PRIMARY LINKS",
-      "type": "collection",
-      "default": [
-        {
-          "label": "Home",
-          "to": "/"
-        },
-        {
-          "label": "Shop",
-          "to": "/gomzi-supplement"
-        },
-        {
-          "label": "Categories",
-          "to": "/category"
-        },
-        {
-          "label": "Wholesale & Gyms",
-          "to": "/wholesale"
-        },
-        {
-          "label": "FAQs",
-          "to": "/faq"
-        },
-        {
-          "label": "About Us",
-          "to": "/about"
-        },
-        {
-          "label": "Blogs",
-          "to": "/blog"
-        },
-        {
-          "label": "Contact Us",
-          "to": "/contact-us"
-        }
-      ]
     },
     "component.healthkart.HkHeader.data.POPULAR_SEARCH_TAGS": {
       "source": "src/component/healthkart/HkHeader.jsx",
@@ -3867,7 +3834,7 @@
       "type": "toggle",
       "default": true
     },
-    "component.ui.Cart.section.7880bd7fe5dc": {
+    "component.ui.Cart.section.d0c9e369bee2": {
       "source": "src/component/ui/Cart.jsx",
       "group": "Website sections / Cart",
       "label": "Show section: We couldn't load your cart",
@@ -3950,6 +3917,62 @@
       "label": "title: Remove",
       "type": "text",
       "default": "Remove"
+    },
+    "component.ui.Cart.section.57264ece047b": {
+      "source": "src/component/ui/Cart.jsx",
+      "group": "Website sections / Cart",
+      "label": "Show section: Recommended for you",
+      "type": "toggle",
+      "default": true
+    },
+    "component.ui.Cart.attribute-aria-label.675ffdf8e682": {
+      "source": "src/component/ui/Cart.jsx",
+      "group": "Website sections / Cart",
+      "label": "aria label: Recommended products",
+      "type": "text",
+      "default": "Recommended products"
+    },
+    "component.ui.Cart.text.da43a19a54c6": {
+      "source": "src/component/ui/Cart.jsx",
+      "group": "Website sections / Cart",
+      "label": "Recommended for you",
+      "type": "text",
+      "default": "Recommended for you"
+    },
+    "component.ui.Cart.text.170498e37a1a": {
+      "source": "src/component/ui/Cart.jsx",
+      "group": "Website sections / Cart",
+      "label": "Add more Gomzi Nutrition essentials to your order",
+      "type": "text",
+      "default": "Add more Gomzi Nutrition essentials to your order"
+    },
+    "component.ui.Cart.attribute-to.d1d336a1638d": {
+      "source": "src/component/ui/Cart.jsx",
+      "group": "Website sections / Cart",
+      "label": "to: /gomzi-supplement/rag",
+      "type": "link",
+      "default": "/gomzi-supplement/rag"
+    },
+    "component.ui.Cart.text.9a780508debb": {
+      "source": "src/component/ui/Cart.jsx",
+      "group": "Website sections / Cart",
+      "label": "View all →",
+      "type": "text",
+      "default": "View all →"
+    },
+    "component.ui.Cart.text.913a8849b60d": {
+      "source": "src/component/ui/Cart.jsx",
+      "group": "Website sections / Cart",
+      "label": "Adding...",
+      "type": "text",
+      "default": "Adding..."
+    },
+    "component.ui.Cart.text.c007258c23b0": {
+      "source": "src/component/ui/Cart.jsx",
+      "group": "Website sections / Cart",
+      "label": "+ Add",
+      "type": "text",
+      "default": "+ Add"
     },
     "component.ui.Cart.text.6c200a8a390e": {
       "source": "src/component/ui/Cart.jsx",
@@ -5387,7 +5410,7 @@
       "type": "text",
       "default": "Product categories"
     },
-    "component.ui.Products.section.28f2938a9ca2": {
+    "component.ui.Products.section.78f6ac6ecdaf": {
       "source": "src/component/ui/Products.jsx",
       "group": "Website sections / Products",
       "label": "Show section: Price Range",
@@ -5408,7 +5431,7 @@
       "type": "text",
       "default": "Price Range"
     },
-    "component.ui.Products.section.86a107af29e1": {
+    "component.ui.Products.section.d0bbcd57b01e": {
       "source": "src/component/ui/Products.jsx",
       "group": "Website sections / Products",
       "label": "Show section: Customer Rating",
@@ -5429,7 +5452,7 @@
       "type": "text",
       "default": "Customer Rating"
     },
-    "component.ui.Products.section.b4136fc1b08a": {
+    "component.ui.Products.section.49734575395e": {
       "source": "src/component/ui/Products.jsx",
       "group": "Website sections / Products",
       "label": "Show section: Flavours",
@@ -13358,7 +13381,7 @@
       "type": "text",
       "default": "Manage your details and keep track of your orders."
     },
-    "pages.Thank-you.section.73a2af8864fc": {
+    "pages.Thank-you.section.3f5f3806e425": {
       "source": "src/pages/Thank-you.jsx",
       "group": "Pages / Thank you",
       "label": "Show section: We couldn't find this order",
