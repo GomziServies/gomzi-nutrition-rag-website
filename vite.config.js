@@ -6,9 +6,15 @@ import { isLocalApiUrl } from './src/config/api-url.js'
 
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), '')
-  const target = env.VITE_API_URL?.trim() || (mode === 'production' ? '' : 'http://localhost:3005')
+  const productionApiUrl = env.VITE_API_URL?.trim()
+  const target = mode === 'production'
+    ? (productionApiUrl && !/REPLACE_WITH_PUBLIC_API_DOMAIN/i.test(productionApiUrl)
+      ? productionApiUrl
+      : 'https://api.ragnutrition.in')
+    : (productionApiUrl || 'http://localhost:3005')
+  const siteUrl = env.VITE_SITE_URL?.trim() || 'https://ragnutrition.in'
   if (mode === 'production') {
-    for (const [name, value] of [['VITE_API_URL', target], ['VITE_SITE_URL', env.VITE_SITE_URL?.trim()]]) {
+    for (const [name, value] of [['VITE_API_URL', target], ['VITE_SITE_URL', siteUrl]]) {
       let url
       try { url = new URL(value) } catch { throw new Error(`${name} must be a valid public HTTPS URL for production.`) }
       if (url.protocol !== 'https:' || isLocalApiUrl(value) || /REPLACE_WITH_/i.test(value)) {

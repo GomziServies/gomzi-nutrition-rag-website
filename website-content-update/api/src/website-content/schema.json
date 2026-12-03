@@ -1705,7 +1705,7 @@
       "type": "text",
       "default": "Purchased: "
     },
-    "component.healthkart.HkFlashDeals.section.d2675c478d2c": {
+    "component.healthkart.HkFlashDeals.section.0ee372d0a0fe": {
       "source": "src/component/healthkart/HkFlashDeals.jsx",
       "group": "Home / Flash Deals",
       "label": "Show section: Flash Deals & Just Launched",
