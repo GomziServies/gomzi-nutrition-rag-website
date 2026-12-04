@@ -57,8 +57,17 @@ const KNOWN_BRANDS = [
 
 export const getProductBrand = (product) => {
   if (!product) return "Authentic Brand";
-  if (product.brand && typeof product.brand === "string" && product.brand.trim()) {
-    return product.brand.trim();
+
+  // The admin product form saves the selected company/brand as `company`.
+  // Prefer that live API value so renamed companies are reflected immediately.
+  const dynamicBrand =
+    product.company ||
+    product.companyName ||
+    product.brand ||
+    product.brandName;
+
+  if (typeof dynamicBrand === "string" && dynamicBrand.trim()) {
+    return dynamicBrand.trim();
   }
   const name = product.name || "";
   const nameLower = name.toLowerCase();
