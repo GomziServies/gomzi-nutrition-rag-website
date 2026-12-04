@@ -84,7 +84,10 @@ const ProductsGrid = ({ categorySlug, pageData }) => {
 
   // Search and Filter Params
   const selectedBrand = (searchParams.get("brand") || searchParams.get("company") || "").trim();
-  const effectiveBrand = isRagOnly ? "Gomzi Nutrition" : selectedBrand;
+  // Keep the RAG/Gomzi page tied to the permanent company slug, not the
+  // editable company display name managed from the admin panel.
+  const effectiveBrand = isRagOnly ? "" : selectedBrand;
+  const companySlug = isRagOnly ? "rag" : "";
   const search = searchParams.get("search") || "";
   const category = searchParams.get("category") || "";
   const selectedPriceRange = searchParams.get("priceRange") || "";
@@ -119,6 +122,7 @@ const ProductsGrid = ({ categorySlug, pageData }) => {
     search,
     category: activeCategory,
     company: effectiveBrand,
+    companySlug,
     ...(sortConfig[sortBy] || {}),
   });
   const loading = productsLoading || couponLink.loading;
