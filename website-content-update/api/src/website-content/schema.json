@@ -5410,7 +5410,7 @@
       "type": "text",
       "default": "Product categories"
     },
-    "component.ui.Products.section.e719f90cfd4e": {
+    "component.ui.Products.section.b78f33ca6d03": {
       "source": "src/component/ui/Products.jsx",
       "group": "Website sections / Products",
       "label": "Show section: Price Range",
@@ -5431,7 +5431,7 @@
       "type": "text",
       "default": "Price Range"
     },
-    "component.ui.Products.section.bb12f5c5d882": {
+    "component.ui.Products.section.35b563040fa2": {
       "source": "src/component/ui/Products.jsx",
       "group": "Website sections / Products",
       "label": "Show section: Customer Rating",
@@ -5452,7 +5452,7 @@
       "type": "text",
       "default": "Customer Rating"
     },
-    "component.ui.Products.section.0327d5e69f55": {
+    "component.ui.Products.section.854e17c36142": {
       "source": "src/component/ui/Products.jsx",
       "group": "Website sections / Products",
       "label": "Show section: Flavours",

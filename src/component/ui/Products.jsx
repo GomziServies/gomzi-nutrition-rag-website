@@ -84,10 +84,10 @@ const ProductsGrid = ({ categorySlug, pageData }) => {
 
   // Search and Filter Params
   const selectedBrand = (searchParams.get("brand") || searchParams.get("company") || "").trim();
-  // Keep the RAG/Gomzi page tied to the permanent company slug, not the
-  // editable company display name managed from the admin panel.
-  const effectiveBrand = isRagOnly ? "" : selectedBrand;
-  const companySlug = isRagOnly ? "rag" : "";
+  // `/rag` is the storefront alias for the Gomzi company. The products API
+  // currently filters products by the stored company name.
+  const effectiveBrand = isRagOnly ? "Gomzi Nutrition" : selectedBrand;
+  const companySlug = "";
   const search = searchParams.get("search") || "";
   const category = searchParams.get("category") || "";
   const selectedPriceRange = searchParams.get("priceRange") || "";
@@ -178,7 +178,16 @@ const ProductsGrid = ({ categorySlug, pageData }) => {
 
   // Filter and sort products client-side for immediate responsive experience
   const filteredProducts = useMemo(() => {
-    let result = rawProducts || [];
+    // The current public API accepts the company parameter but does not
+    // reliably apply it. Enforce the RAG page rule in the storefront too.
+    let result = isRagOnly
+      ? (rawProducts || []).filter((product) => {
+          const company = String(product?.company || product?.brand || "")
+            .trim()
+            .toLowerCase();
+          return company === "gomzi nutrition" || company === "gomzi";
+        })
+      : rawProducts || [];
 
     // Referral link limited to specific products: show only those products
     if (couponLink.applicableIds) {
@@ -235,7 +244,7 @@ const ProductsGrid = ({ categorySlug, pageData }) => {
     }
 
     return result;
-  }, [rawProducts, couponLink.applicableIds, selectedFlavour, selectedPriceRange, selectedRating, sortBy]);
+  }, [rawProducts, isRagOnly, couponLink.applicableIds, selectedFlavour, selectedPriceRange, selectedRating, sortBy]);
 
   // Active filter chips
   const activeFilterChips = useMemo(() => {
