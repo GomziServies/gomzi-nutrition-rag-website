@@ -148,13 +148,6 @@ const useCheckout = (coupon) => {
           }),
         })),
       };
-      let coupon = null;
-      try {
-        coupon = JSON.parse(localStorage.getItem("checkout_coupon"));
-      } catch {
-        localStorage.removeItem("checkout_coupon");
-      }
-
       payload.coupon_id = coupon?._id ? [coupon._id] : [];
       const partnerRef = String(localStorage.getItem("rag_partner_ref") || "").trim().toUpperCase();
       if (/^[A-Z0-9_-]{2,40}$/.test(partnerRef)) payload.partner_ref = partnerRef;

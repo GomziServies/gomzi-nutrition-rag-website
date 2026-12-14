@@ -5,6 +5,7 @@ import { Link } from "react-router-dom";
 import { OrderListSkeleton } from "../../../component/common/LoadingSkeletons";
 
 import { GymAccessOffer } from "../../../component/common/GymAccessOffer";
+import { getProductImageUrl } from "../../../data/homeProducts";
 
 function OrdersSection() {
   const [orders, setOrders] = useState([]);
@@ -195,6 +196,7 @@ function OrdersSection() {
                           {order.CART?.map((item, index) => {
                             const matchedItem = order.multiple_items?.[index];
                             const variation = item?.variations?.find((entry) => String(entry._id) === String(matchedItem?.notes?.variation_id));
+                            const productImage = getProductImageUrl(variation?.displayImages?.[0] || item?.displayImages?.[0]);
 
                             return (
                               <div
@@ -203,9 +205,16 @@ function OrdersSection() {
                               >
                                 <div className="flex items-center gap-4">
                                   {/* IMAGE */}
-                                  <div className="w-14 h-14 md:w-16 md:h-16 rounded-xl bg-gradient-to-br from-gray-200 to-gray-300 flex items-center justify-center text-3xl">
-                                    🥗
-                                  </div>
+                                  <img
+                                    src={productImage}
+                                    alt={matchedItem?.notes?.product_name || item?.name || "Product"}
+                                    className="w-14 h-14 md:w-16 md:h-16 rounded-xl bg-white object-contain"
+                                    onError={(event) => {
+                                      if (!event.currentTarget.src.endsWith("/images/product-placeholder.webp")) {
+                                        event.currentTarget.src = "/images/product-placeholder.webp";
+                                      }
+                                    }}
+                                  />
 
                                   <div>
                                     <h4 className="font-semibold text-sm md:text-base">

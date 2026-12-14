@@ -16,6 +16,7 @@ export default function CheckoutForm({ coupon }) {
   const busy = useRef(false);
   const [processing, setProcessing] = useState(false);
   const [paymentToVerify, setPaymentToVerify] = useState(null);
+  const [confirmationWait, setConfirmationWait] = useState(0);
   const release = () => {
     busy.current = false;
     setProcessing(false);
@@ -42,6 +43,12 @@ export default function CheckoutForm({ coupon }) {
   }, []);
 
   useEffect(() => {
+    if (confirmationWait <= 0) return;
+    const timer = window.setTimeout(() => setConfirmationWait((seconds) => seconds - 1), 1000);
+    return () => window.clearTimeout(timer);
+  }, [confirmationWait]);
+
+  useEffect(() => {
     if (!selectedState && formData.state) {
       setSelectedState(
         states.find((option) => option.label === formData.state) || null
@@ -63,6 +70,10 @@ export default function CheckoutForm({ coupon }) {
         "/thank-you?order_id=" + encodeURIComponent(payment.razorpay_order_id)
       );
     } catch (error) {
+      if (error.response?.status === 503) {
+        const retryAfter = Number(error.response.headers?.["retry-after"]);
+        setConfirmationWait(Number.isFinite(retryAfter) && retryAfter > 0 ? Math.min(retryAfter, 120) : 30);
+      }
       errorToast(
         error.response?.data?.message ||
           "Payment confirmation is pending. Check My Orders before paying again."
@@ -342,7 +353,7 @@ export default function CheckoutForm({ coupon }) {
           <button
             type="button"
             className="site-button mt-3"
-            disabled={processing}
+            disabled={processing || confirmationWait > 0}
             onClick={() => {
               if (busy.current) return;
               busy.current = true;
@@ -350,7 +361,7 @@ export default function CheckoutForm({ coupon }) {
               confirmPayment(paymentToVerify.payment, paymentToVerify.cartId);
             }}
           >
-            {processing ? "Confirming payment..." : "Retry confirmation"}
+            {processing ? "Confirming payment..." : confirmationWait > 0 ? `Retry confirmation in ${confirmationWait}s` : "Retry confirmation"}
           </button>
           <Link className="ml-4 underline" to="/profile">
             My Orders
