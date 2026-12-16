@@ -1,6 +1,6 @@
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
-import { ShieldCheck, ShieldAlert, ShieldX, Loader2, Search } from "lucide-react";
+import { ShieldCheck, ShieldAlert, ShieldX, Loader2 } from "lucide-react";
 import SEO from "../component/SEO";
 import { verifyProductCodeApi } from "../api/verify.api";
 import { getProductImageUrl } from "../utils/productAdapter";
@@ -17,12 +17,7 @@ const LABEL_NAMES = {
   "vitamin-c": "Vitamin C",
 };
 
-/** Upper-cases what the customer types and drops spaces, dashes and symbols. The customer types the full code. */
-const cleanCode = (value) =>
-  String(value || "")
-    .toUpperCase()
-    .replace(/[^A-Z0-9]/g, "")
-    .slice(0, 6);
+const LOADING_MS = 2000;
 
 // Full code as printed: CP + 4 characters (our codes never contain 0/O or 1/I/L)
 const isComplete = (value) => /^CP[ABCDEFGHJKMNPQRSTUVWXYZ23456789]{4}$/.test(value);
@@ -76,22 +71,47 @@ function ProductCard({ product }) {
   );
 }
 
+function VerificationStatus({ loading = false, demo = false, code }) {
+  return (
+    <div className="flex flex-col items-center gap-3 text-center" role="status" aria-atomic="true">
+      {demo && (
+        <span className="rounded-full border border-amber-300 bg-amber-50 px-4 py-1 text-xs font-bold uppercase tracking-widest text-amber-900">
+          Demo
+        </span>
+      )}
+      {loading ? (
+        <div className="rounded-full bg-bg-light p-4 text-primary">
+          <Loader2 className="size-10 motion-safe:animate-spin" aria-hidden />
+        </div>
+      ) : (
+        <div className="rounded-full bg-green-50 p-4 text-green-700">
+          <ShieldCheck className="size-10" aria-hidden />
+        </div>
+      )}
+      <h2 className={`text-xl font-bold tracking-tight sm:text-2xl ${loading ? "text-text" : "text-green-700"}`}>
+        {loading ? "Verifying your product…" : "Your product is verified"}
+      </h2>
+      {demo ? (
+        <p className="text-sm leading-6 text-text-light">
+          This is a demo. No individual pack has been checked.
+        </p>
+      ) : (
+        <p className="text-sm leading-6 text-text-light">
+          Sticker code <span className="font-bold text-text">{code}</span>
+        </p>
+      )}
+    </div>
+  );
+}
+
 function Result({ result }) {
   if (result.status === "genuine" || result.status === "repeat") {
     const repeat = result.status === "repeat";
     return (
-      <div className="site-surface p-6 sm:p-8 mt-6" role="status">
-        <div className="flex items-center gap-3">
-          <ShieldCheck className="w-10 h-10 text-[#15803d] shrink-0" aria-hidden />
-          <div>
-            <h2 className="font-toma text-2xl text-[#15803d]">Genuine product</h2>
-            <p className="text-sm text-text-light">
-              Code <span className="font-bold text-text">{result.code}</span> is an original Gomzi Nutrition code.
-            </p>
-          </div>
-        </div>
+      <>
+        <VerificationStatus code={result.code} />
         {repeat && (
-          <div className="flex gap-3 mt-5 p-4 rounded-xl bg-[#fffbeb] border border-[#fde68a] text-sm leading-6">
+          <div className="flex gap-3 mt-5 p-4 rounded-xl bg-[#fffbeb] border border-[#fde68a] text-sm leading-6" role="alert">
             <ShieldAlert className="w-5 h-5 text-[#b45309] shrink-0 mt-0.5" aria-hidden />
             <p>
               This code was first verified on <b>{formatDate(result.first_verified_at, true)}</b> and has been checked{" "}
@@ -101,13 +121,13 @@ function Result({ result }) {
           </div>
         )}
         {result.product && <ProductCard product={result.product} />}
-      </div>
+      </>
     );
   }
 
   const blocked = result.status === "blocked";
   return (
-    <div className="site-surface p-6 sm:p-8 mt-6" role="alert">
+    <div role="alert">
       <div className="flex items-center gap-3">
         <ShieldX className="w-10 h-10 text-[#dc2626] shrink-0" aria-hidden />
         <div>
@@ -115,7 +135,7 @@ function Result({ result }) {
           <p className="text-sm text-text-light">
             {blocked
               ? `Code ${result.code} has been withdrawn by Gomzi Nutrition.`
-              : `We could not find code ${result.code}. Please check you typed it exactly as printed.`}
+              : `We could not find code ${result.code}. Please check the code on your pack.`}
           </p>
         </div>
       </div>
@@ -127,48 +147,74 @@ function Result({ result }) {
   );
 }
 
-export default function Verify() {
-  const [params] = useSearchParams();
-  const source = (params.get("from") || "").toLowerCase();
-  const labelName = LABEL_NAMES[source];
-  const [code, setCode] = useState(() => cleanCode(params.get("code") || ""));
-  const [loading, setLoading] = useState(false);
+function Verification({ code, source }) {
+  const demo = code === null;
+  const [elapsed, setElapsed] = useState(false);
   const [result, setResult] = useState(null);
   const [error, setError] = useState("");
   const autoChecked = useRef(false);
 
-  const check = async (value) => {
-    if (!isComplete(value)) {
-      setError("Enter the full 6-character code printed on the sticker, starting with CP (e.g. CP7K3M).");
-      return;
-    }
-    setLoading(true);
+  const check = useCallback(async () => {
     setError("");
-    setResult(null);
     try {
-      const res = await verifyProductCodeApi(value, source);
-      setResult(res?.data?.data || null);
+      const response = await verifyProductCodeApi(code, source);
+      const data = response?.data?.data;
+      if (!data?.status) {
+        setError("We couldn’t verify this code right now. Please try again.");
+        return;
+      }
+      setResult({ ...data, code });
     } catch (err) {
-      setError(err?.response?.data?.message || "Could not check the code right now. Please try again.");
-    } finally {
-      setLoading(false);
+      setError(err?.response?.data?.message || "We couldn’t verify this code right now. Please try again.");
     }
-  };
+  }, [code, source]);
 
-  // A sticker link (?code=CP7K3M) checks straight away
   useEffect(() => {
-    if (autoChecked.current) return;
-    autoChecked.current = true;
-    const fromLink = cleanCode(params.get("code") || "");
-    if (isComplete(fromLink)) check(fromLink);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+    const timer = window.setTimeout(() => setElapsed(true), LOADING_MS);
+    // A verification increments the scan count. Only send it once, even in Strict Mode.
+    if (isComplete(code) && !autoChecked.current) {
+      autoChecked.current = true;
+      check();
+    }
+    return () => window.clearTimeout(timer);
+  }, [code, check]);
+
+  if (!demo && !isComplete(code)) {
+    return (
+      <p role="alert" className="text-center">
+        This verification link has an invalid sticker code. Please scan the sticker again or{" "}
+        <Link to="/contact-us" className="font-bold text-primary underline">contact us</Link>.
+      </p>
+    );
+  }
+
+  if (!elapsed || (!demo && !result && !error)) {
+    return <VerificationStatus loading demo={demo} code={code} />;
+  }
+  if (demo) return <VerificationStatus demo />;
+  if (error) {
+    return (
+      <div className="text-center">
+        <p role="alert" className="text-red-700">{error}</p>
+        <button type="button" className="site-button mt-4" onClick={check}>Try again</button>
+      </div>
+    );
+  }
+  return <Result result={result} />;
+}
+
+export default function Verify() {
+  const [params] = useSearchParams();
+  const source = (params.get("from") || "").toLowerCase();
+  const labelName = Object.hasOwn(LABEL_NAMES, source) ? LABEL_NAMES[source] : null;
+  // Only links without a code are demos. Never truncate a malformed code into a valid one.
+  const code = params.get("code")?.toUpperCase().replace(/[\s-]/g, "") ?? null;
 
   return (
     <>
       <SEO
-        title="Verify your Gomzi Nutrition product"
-        description="Check that your Gomzi Nutrition supplement is genuine. Enter the unique code printed on the sticker on your pack."
+        title="Gomzi Nutrition product verification"
+        description="View a product verification demo or scan a unique Gomzi Nutrition sticker link to check your pack."
         url="/verify"
       />
       <section className="site-page-heading">
@@ -178,60 +224,14 @@ export default function Verify() {
             <span>/</span>
             <span>Verify product</span>
           </nav>
-          <h1>Verify your product</h1>
-          <p>
-            {labelName ? `You scanned the ${labelName} pack. ` : ""}
-            Every genuine Gomzi Nutrition pack has a sticker with a unique 6-character code starting with CP. Enter it
-            below to check your product is original.
-          </p>
+          <h1>Product verification</h1>
+          {labelName && <p>Gomzi Nutrition · {labelName}</p>}
         </div>
       </section>
 
       <section className="site-container py-10 md:py-14">
-        <div className="max-w-xl mx-auto">
-          <form
-            className="site-form site-surface p-6 sm:p-8"
-            onSubmit={(e) => {
-              e.preventDefault();
-              check(code);
-            }}
-          >
-            <label htmlFor="verify-code" className="block text-sm font-bold mb-2">
-              Code on the sticker
-            </label>
-            <div className="flex flex-col sm:flex-row gap-3">
-              <input
-                id="verify-code"
-                value={code}
-                onChange={(e) => {
-                  setCode(cleanCode(e.target.value));
-                  setError("");
-                }}
-                inputMode="text"
-                autoCapitalize="characters"
-                autoComplete="off"
-                spellCheck={false}
-                maxLength={10}
-                placeholder="e.g. CP7K3M"
-                aria-describedby="verify-help"
-                className="flex-1 rounded-xl border border-[#ebdcd2] px-4 text-2xl font-bold tracking-[0.35em] uppercase text-center sm:text-left"
-              />
-              <button type="submit" className="site-button" disabled={loading || code.length < 6}>
-                {loading ? <Loader2 className="w-4 h-4 animate-spin" aria-hidden /> : <Search className="w-4 h-4" aria-hidden />}
-                {loading ? "Checking…" : "Verify"}
-              </button>
-            </div>
-            <p id="verify-help" className="text-xs text-text-light mt-3">
-              Type the full code from the sticker, including CP. Codes never use the letters O, I or L, or the digits 0 and 1.
-            </p>
-            {error && (
-              <p className="text-sm text-[#dc2626] mt-3" role="alert">
-                {error}
-              </p>
-            )}
-          </form>
-
-          {result && <Result result={result} />}
+        <div className="site-surface max-w-xl mx-auto p-6 sm:p-8">
+          <Verification key={JSON.stringify([source, code])} code={code} source={source} />
         </div>
       </section>
     </>

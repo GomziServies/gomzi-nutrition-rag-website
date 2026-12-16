@@ -13619,6 +13619,223 @@
       "type": "text",
       "default": "Continue Shopping"
     },
+    "pages.Verify.text.cec364aafdf1": {
+      "source": "src/pages/Verify.jsx",
+      "group": "Pages / Verify",
+      "label": "Gomzi Nutrition",
+      "type": "text",
+      "default": "Gomzi Nutrition"
+    },
+    "pages.Verify.text.7b9200b659ea": {
+      "source": "src/pages/Verify.jsx",
+      "group": "Pages / Verify",
+      "label": "Batch no.",
+      "type": "text",
+      "default": "Batch no."
+    },
+    "pages.Verify.text.025e68fd1696": {
+      "source": "src/pages/Verify.jsx",
+      "group": "Pages / Verify",
+      "label": "Mfg. date",
+      "type": "text",
+      "default": "Mfg. date"
+    },
+    "pages.Verify.text.5167ab35e793": {
+      "source": "src/pages/Verify.jsx",
+      "group": "Pages / Verify",
+      "label": "View product",
+      "type": "text",
+      "default": "View product"
+    },
+    "pages.Verify.text.8a2cc0673b1c": {
+      "source": "src/pages/Verify.jsx",
+      "group": "Pages / Verify",
+      "label": "Demo",
+      "type": "text",
+      "default": "Demo"
+    },
+    "pages.Verify.text.3e5c3fbe4397": {
+      "source": "src/pages/Verify.jsx",
+      "group": "Pages / Verify",
+      "label": "Verifying your product…",
+      "type": "text",
+      "default": "Verifying your product…"
+    },
+    "pages.Verify.text.afe256d93567": {
+      "source": "src/pages/Verify.jsx",
+      "group": "Pages / Verify",
+      "label": "Your product is verified",
+      "type": "text",
+      "default": "Your product is verified"
+    },
+    "pages.Verify.text.7f43d5ab39b4": {
+      "source": "src/pages/Verify.jsx",
+      "group": "Pages / Verify",
+      "label": "This is a demo. No individual pack has been checked.",
+      "type": "text",
+      "default": "This is a demo. No individual pack has been checked."
+    },
+    "pages.Verify.text.b30cad26d55d": {
+      "source": "src/pages/Verify.jsx",
+      "group": "Pages / Verify",
+      "label": "Sticker code",
+      "type": "text",
+      "default": "Sticker code "
+    },
+    "pages.Verify.text.cc951b1cfddb": {
+      "source": "src/pages/Verify.jsx",
+      "group": "Pages / Verify",
+      "label": "This code was first verified on",
+      "type": "text",
+      "default": "This code was first verified on "
+    },
+    "pages.Verify.text.76ccbd9f9ebf": {
+      "source": "src/pages/Verify.jsx",
+      "group": "Pages / Verify",
+      "label": "and has been checked",
+      "type": "text",
+      "default": " and has been checked"
+    },
+    "pages.Verify.text.d86e53928a94": {
+      "source": "src/pages/Verify.jsx",
+      "group": "Pages / Verify",
+      "label": "times",
+      "type": "text",
+      "default": " times"
+    },
+    "pages.Verify.text.415e5ad9ab35": {
+      "source": "src/pages/Verify.jsx",
+      "group": "Pages / Verify",
+      "label": ". If you did not check it before, the code may have been copied. Please",
+      "type": "text",
+      "default": ". If you did not check it before, the code may have been copied. Please"
+    },
+    "pages.Verify.attribute-to.0353b7884571": {
+      "source": "src/pages/Verify.jsx",
+      "group": "Pages / Verify",
+      "label": "to: /contact-us",
+      "type": "link",
+      "default": "/contact-us"
+    },
+    "pages.Verify.text.4bd19e3a3117": {
+      "source": "src/pages/Verify.jsx",
+      "group": "Pages / Verify",
+      "label": "contact us",
+      "type": "text",
+      "default": "contact us"
+    },
+    "pages.Verify.text.70c560a33cb6": {
+      "source": "src/pages/Verify.jsx",
+      "group": "Pages / Verify",
+      "label": "Code withdrawn",
+      "type": "text",
+      "default": "Code withdrawn"
+    },
+    "pages.Verify.text.78a3cb028725": {
+      "source": "src/pages/Verify.jsx",
+      "group": "Pages / Verify",
+      "label": "Code not found",
+      "type": "text",
+      "default": "Code not found"
+    },
+    "pages.Verify.text.342260533d3d": {
+      "source": "src/pages/Verify.jsx",
+      "group": "Pages / Verify",
+      "label": "If the code is correct, this may not be a genuine Gomzi Nutrition product. Please do not consum",
+      "type": "text",
+      "default": "If the code is correct, this may not be a genuine Gomzi Nutrition product. Please do not consume it and"
+    },
+    "pages.Verify.text.b1203fd5296f": {
+      "source": "src/pages/Verify.jsx",
+      "group": "Pages / Verify",
+      "label": "with a photo of the pack.",
+      "type": "text",
+      "default": " with a photo of the pack."
+    },
+    "pages.Verify.text.64f5fd839f6a": {
+      "source": "src/pages/Verify.jsx",
+      "group": "Pages / Verify",
+      "label": "This verification link has an invalid sticker code. Please scan the sticker again or",
+      "type": "text",
+      "default": "This verification link has an invalid sticker code. Please scan the sticker again or"
+    },
+    "pages.Verify.text.d8b8392e2c54": {
+      "source": "src/pages/Verify.jsx",
+      "group": "Pages / Verify",
+      "label": "Try again",
+      "type": "text",
+      "default": "Try again"
+    },
+    "pages.Verify.attribute-title.5e99221090a6": {
+      "source": "src/pages/Verify.jsx",
+      "group": "Pages / Verify",
+      "label": "title: Gomzi Nutrition product verification",
+      "type": "text",
+      "default": "Gomzi Nutrition product verification"
+    },
+    "pages.Verify.attribute-description.546f551c3971": {
+      "source": "src/pages/Verify.jsx",
+      "group": "Pages / Verify",
+      "label": "description: View a product verification demo or scan a unique Gomzi Nutrition sticker link to check your pa",
+      "type": "text",
+      "default": "View a product verification demo or scan a unique Gomzi Nutrition sticker link to check your pack."
+    },
+    "pages.Verify.section.9ba1e2e9258f": {
+      "source": "src/pages/Verify.jsx",
+      "group": "Pages / Verify",
+      "label": "Show section: Home",
+      "type": "toggle",
+      "default": true
+    },
+    "pages.Verify.attribute-aria-label.2bd873d6c734": {
+      "source": "src/pages/Verify.jsx",
+      "group": "Pages / Verify",
+      "label": "aria label: Breadcrumb",
+      "type": "text",
+      "default": "Breadcrumb"
+    },
+    "pages.Verify.attribute-to.8a5edab28263": {
+      "source": "src/pages/Verify.jsx",
+      "group": "Pages / Verify",
+      "label": "to: /",
+      "type": "link",
+      "default": "/"
+    },
+    "pages.Verify.text.3a78695388b3": {
+      "source": "src/pages/Verify.jsx",
+      "group": "Pages / Verify",
+      "label": "Home",
+      "type": "text",
+      "default": "Home"
+    },
+    "pages.Verify.text.e7dd8e977f4f": {
+      "source": "src/pages/Verify.jsx",
+      "group": "Pages / Verify",
+      "label": "Verify product",
+      "type": "text",
+      "default": "Verify product"
+    },
+    "pages.Verify.text.be3ed8be1744": {
+      "source": "src/pages/Verify.jsx",
+      "group": "Pages / Verify",
+      "label": "Product verification",
+      "type": "text",
+      "default": "Product verification"
+    },
+    "pages.Verify.text.de7d32ad1dad": {
+      "source": "src/pages/Verify.jsx",
+      "group": "Pages / Verify",
+      "label": "Gomzi Nutrition ·",
+      "type": "text",
+      "default": "Gomzi Nutrition · "
+    },
+    "pages.Verify.section.deb4666a7556": {
+      "source": "src/pages/Verify.jsx",
+      "group": "Pages / Verify",
+      "label": "Show section: Content section",
+      "type": "toggle",
+      "default": true
+    },
     "pages.WholesaleB2B.data.BUSINESS_TYPE_OPTIONS": {
       "source": "src/pages/WholesaleB2B.jsx",
       "group": "Pages / Wholesale B2B",
