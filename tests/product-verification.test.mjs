@@ -1,0 +1,35 @@
+import assert from "node:assert/strict";
+import { test } from "node:test";
+import { createElement } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+import { HelmetProvider } from "react-helmet-async";
+import { MemoryRouter } from "react-router-dom";
+import { createServer } from "vite";
+
+test("verification links never show a demo or a verified pack before the API responds", async (t) => {
+  const server = await createServer({
+    configFile: false,
+    server: { middlewareMode: true, hmr: false, watch: null },
+    optimizeDeps: { noDiscovery: true },
+    oxc: { jsx: { runtime: "automatic" } },
+  });
+  t.after(() => server.close());
+  const { default: Verify } = await server.ssrLoadModule("/src/pages/Verify.jsx");
+
+  // Server rendering captures the first paint without running effects or submitting a real code.
+  function render(url) {
+    const page = createElement(MemoryRouter, { initialEntries: [url] }, createElement(Verify));
+    const html = renderToStaticMarkup(createElement(HelmetProvider, null, page));
+    assert.doesNotMatch(html, /\bdemo\b|your product is verified/i, url);
+    assert.doesNotMatch(html, /<(?:button|input|form)\b|enter (?:the |its )?sticker code/i, url);
+    return html;
+  }
+
+  assert.match(render("/verify"), /QR code/i);
+  assert.match(render("/verify?from=calcium"), /Calcium/);
+  const pending = render("/verify?code=cp-7k3m");
+  assert.match(pending, /role="status"/);
+  assert.match(pending, /CP7K3M/);
+  assert.match(render("/verify?code="), /role="alert"/);
+  assert.match(render("/verify?code=CP7K3MEXTRA"), /role="alert"/);
+});

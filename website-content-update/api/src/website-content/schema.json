@@ -13647,19 +13647,40 @@
       "type": "text",
       "default": "View product"
     },
-    "pages.Verify.text.8a2cc0673b1c": {
+    "pages.Verify.text.ac815b0b0fd2": {
       "source": "src/pages/Verify.jsx",
       "group": "Pages / Verify",
-      "label": "Demo",
+      "label": "Invalid sticker code",
       "type": "text",
-      "default": "Demo"
+      "default": "Invalid sticker code"
     },
-    "pages.Verify.text.3e5c3fbe4397": {
+    "pages.Verify.text.84aaeec3dc59": {
       "source": "src/pages/Verify.jsx",
       "group": "Pages / Verify",
-      "label": "Verifying your product…",
+      "label": "Ready to verify your pack",
       "type": "text",
-      "default": "Verifying your product…"
+      "default": "Ready to verify your pack"
+    },
+    "pages.Verify.text.4a017397c94e": {
+      "source": "src/pages/Verify.jsx",
+      "group": "Pages / Verify",
+      "label": "Please scan the unique QR code on your sticker again.",
+      "type": "text",
+      "default": "Please scan the unique QR code on your sticker again."
+    },
+    "pages.Verify.text.77f59524ea7f": {
+      "source": "src/pages/Verify.jsx",
+      "group": "Pages / Verify",
+      "label": "Scan the unique QR code on the sticker to verify this pack.",
+      "type": "text",
+      "default": "Scan the unique QR code on the sticker to verify this pack."
+    },
+    "pages.Verify.text.9efac2627e84": {
+      "source": "src/pages/Verify.jsx",
+      "group": "Pages / Verify",
+      "label": "Use your phone’s camera to scan the unique QR code on your pack.",
+      "type": "text",
+      "default": "Use your phone’s camera to scan the unique QR code on your pack."
     },
     "pages.Verify.text.afe256d93567": {
       "source": "src/pages/Verify.jsx",
@@ -13667,13 +13688,6 @@
       "label": "Your product is verified",
       "type": "text",
       "default": "Your product is verified"
-    },
-    "pages.Verify.text.7f43d5ab39b4": {
-      "source": "src/pages/Verify.jsx",
-      "group": "Pages / Verify",
-      "label": "This is a demo. No individual pack has been checked.",
-      "type": "text",
-      "default": "This is a demo. No individual pack has been checked."
     },
     "pages.Verify.text.b30cad26d55d": {
       "source": "src/pages/Verify.jsx",
@@ -13752,12 +13766,19 @@
       "type": "text",
       "default": " with a photo of the pack."
     },
-    "pages.Verify.text.64f5fd839f6a": {
+    "pages.Verify.text.3e5c3fbe4397": {
       "source": "src/pages/Verify.jsx",
       "group": "Pages / Verify",
-      "label": "This verification link has an invalid sticker code. Please scan the sticker again or",
+      "label": "Verifying your product…",
       "type": "text",
-      "default": "This verification link has an invalid sticker code. Please scan the sticker again or"
+      "default": "Verifying your product…"
+    },
+    "pages.Verify.text.f94790b2ac9a": {
+      "source": "src/pages/Verify.jsx",
+      "group": "Pages / Verify",
+      "label": "Reading product label…",
+      "type": "text",
+      "default": "Reading product label…"
     },
     "pages.Verify.text.d8b8392e2c54": {
       "source": "src/pages/Verify.jsx",
@@ -13773,14 +13794,14 @@
       "type": "text",
       "default": "Gomzi Nutrition product verification"
     },
-    "pages.Verify.attribute-description.546f551c3971": {
+    "pages.Verify.attribute-description.51833634ebff": {
       "source": "src/pages/Verify.jsx",
       "group": "Pages / Verify",
-      "label": "description: View a product verification demo or scan a unique Gomzi Nutrition sticker link to check your pa",
+      "label": "description: Scan your Gomzi Nutrition pack’s unique QR code to verify your product.",
       "type": "text",
-      "default": "View a product verification demo or scan a unique Gomzi Nutrition sticker link to check your pack."
+      "default": "Scan your Gomzi Nutrition pack’s unique QR code to verify your product."
     },
-    "pages.Verify.section.9ba1e2e9258f": {
+    "pages.Verify.section.c7541a72852f": {
       "source": "src/pages/Verify.jsx",
       "group": "Pages / Verify",
       "label": "Show section: Home",
@@ -13829,7 +13850,7 @@
       "type": "text",
       "default": "Gomzi Nutrition · "
     },
-    "pages.Verify.section.deb4666a7556": {
+    "pages.Verify.section.ac30b832b839": {
       "source": "src/pages/Verify.jsx",
       "group": "Pages / Verify",
       "label": "Show section: Content section",
