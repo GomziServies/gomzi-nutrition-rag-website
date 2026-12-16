@@ -20,16 +20,17 @@ test("verification links never show a demo or a verified pack before the API res
   function render(url) {
     const page = createElement(MemoryRouter, { initialEntries: [url] }, createElement(Verify));
     const html = renderToStaticMarkup(createElement(HelmetProvider, null, page));
-    assert.doesNotMatch(html, /\bdemo\b|your product is verified/i, url);
+    assert.doesNotMatch(html, /\bdemo\b|your product (?:link )?is verified|calcium|CP7K3M/i, url);
     assert.doesNotMatch(html, /<(?:button|input|form)\b|enter (?:the |its )?sticker code/i, url);
     return html;
   }
 
-  assert.match(render("/verify"), /QR code/i);
-  assert.match(render("/verify?from=calcium"), /Calcium/);
+  for (const url of ["/verify", "/verify?from=calcium"]) {
+    assert.match(render(url), /Checking QR code link/);
+  }
   const pending = render("/verify?code=cp-7k3m");
   assert.match(pending, /role="status"/);
-  assert.match(pending, /CP7K3M/);
+  assert.match(pending, /Verifying your product/);
   assert.match(render("/verify?code="), /role="alert"/);
   assert.match(render("/verify?code=CP7K3MEXTRA"), /role="alert"/);
 });

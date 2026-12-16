@@ -1,24 +1,12 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
-import { PackageOpen, QrCode, ShieldAlert, ShieldX } from "lucide-react";
+import { QrCode, ShieldAlert, ShieldX } from "lucide-react";
 import SEO from "../component/SEO";
 import { verifyProductCodeApi } from "../api/verify.api";
-import { getProductImageUrl } from "../utils/productAdapter";
+import { LABEL_QR_SLUGS } from "../config/productLabels";
 import "./Verify.css";
 
-// Labels whose QR codes point at ragnutrition.in/<slug> (Routes/Route.jsx sends them here as ?from=<slug>)
-const LABEL_NAMES = {
-  biotin: "Biotin",
-  calcium: "Calcium",
-  "d3-k2": "D3 + K2",
-  liver: "Liver",
-  multivitamin: "Multivitamin",
-  "omega-3": "Omega-3",
-  pcos: "PCOS",
-  "vitamin-c": "Vitamin C",
-};
-
-const LOADING_MS = 2000;
+const LOADING_MS = 2500;
 const CHECK_ERROR = "We couldn’t verify this code right now. Please try again.";
 const normalizeCode = (value) => value.toUpperCase().replace(/[\s-]/g, "");
 
@@ -36,41 +24,6 @@ const formatDate = (value, withTime = false) => {
     ...(withTime ? { hour: "2-digit", minute: "2-digit" } : {}),
   });
 };
-
-function ProductCard({ product }) {
-  const image = getProductImageUrl({ displayImages: product?.image ? [product.image] : [] });
-  return (
-    <div className="flex flex-col sm:flex-row gap-5 items-center sm:items-start mt-6 p-4 rounded-2xl bg-[#faf7f3] border border-[#ebdcd2]">
-      {image && (
-        <img src={image} alt={product.name} className="w-32 h-32 object-contain rounded-xl bg-white border border-[#ebdcd2]" />
-      )}
-      <div className="text-center sm:text-left">
-        <p className="site-eyebrow">Gomzi Nutrition</p>
-        <h2 className="font-toma text-xl mt-1">{product.name}</h2>
-        {product.variation && <p className="text-sm text-text-light mt-1">{product.variation}</p>}
-        <dl className="grid grid-cols-2 gap-x-6 gap-y-1 text-sm mt-3">
-          {product.batch_no && (
-            <>
-              <dt className="text-text-light">Batch no.</dt>
-              <dd className="font-semibold">{product.batch_no}</dd>
-            </>
-          )}
-          {product.mfg_date && (
-            <>
-              <dt className="text-text-light">Mfg. date</dt>
-              <dd className="font-semibold">{formatDate(product.mfg_date)}</dd>
-            </>
-          )}
-        </dl>
-        {product.slug && (
-          <Link to={`/product/${product.slug}`} className="inline-block text-sm font-bold text-primary mt-3 hover:underline">
-            View product
-          </Link>
-        )}
-      </div>
-    </div>
-  );
-}
 
 function ScanIcon() {
   return (
@@ -91,28 +44,25 @@ function VerifiedIcon() {
   );
 }
 
-function VerificationStart({ labelName, invalid }) {
+function Confirmation({ pack = false }) {
   return (
-    <div className="verify-reveal flex flex-col items-center gap-4 text-center">
-      {invalid ? (
-        <ShieldX className="size-14 text-red-700" aria-hidden />
-      ) : labelName ? (
-        <div className="grid size-24 place-items-center rounded-full bg-bg-light text-primary">
-          <PackageOpen className="size-12" strokeWidth={1.6} aria-hidden />
-        </div>
-      ) : <ScanIcon />}
-      <div role={invalid ? "alert" : "status"}>
-        <h2 className="text-xl font-bold tracking-tight sm:text-2xl">
-          {invalid ? "Invalid sticker code" : labelName ? `${labelName} label recognized` : "Ready to verify your pack"}
-        </h2>
-        <p className="mt-2 text-sm leading-6 text-text-light">
-          {invalid
-            ? "Please scan the unique QR code on your sticker again."
-            : labelName
-              ? "Scan the unique QR code on the sticker to verify this pack."
-              : "Use your phone’s camera to scan the unique QR code on your pack."}
-        </p>
-      </div>
+    <div className="flex flex-col items-center gap-4 text-center" role="status" aria-atomic="true">
+      <VerifiedIcon />
+      <h2 className="verify-reveal text-xl font-bold tracking-tight text-green-700 sm:text-2xl">
+        {pack ? "Your product is verified" : "Your product link is verified"}
+      </h2>
+    </div>
+  );
+}
+
+function InvalidLink({ invalidCode }) {
+  return (
+    <div className="verify-reveal flex flex-col items-center gap-4 text-center" role="alert">
+      <ShieldX className="size-14 text-red-700" aria-hidden />
+      <h2 className="text-xl font-bold tracking-tight sm:text-2xl">
+        {invalidCode ? "Invalid sticker code" : "Unrecognized verification link"}
+      </h2>
+      <p className="text-sm leading-6 text-text-light">Please scan the QR code on your pack again.</p>
     </div>
   );
 }
@@ -122,13 +72,7 @@ function Result({ result }) {
     const repeat = result.status === "repeat";
     return (
       <>
-        <div className="flex flex-col items-center gap-4 text-center" role="status" aria-atomic="true">
-          <VerifiedIcon />
-          <div className="verify-reveal">
-            <h2 className="text-xl font-bold tracking-tight text-green-700 sm:text-2xl">Your product is verified</h2>
-            <p className="mt-2 text-sm text-text-light">Sticker code <b className="text-text">{result.code}</b></p>
-          </div>
-        </div>
+        <Confirmation pack />
         {repeat && (
           <div className="flex gap-3 mt-5 p-4 rounded-xl bg-[#fffbeb] border border-[#fde68a] text-sm leading-6" role="alert">
             <ShieldAlert className="w-5 h-5 text-[#b45309] shrink-0 mt-0.5" aria-hidden />
@@ -139,7 +83,6 @@ function Result({ result }) {
             </p>
           </div>
         )}
-        {result.product && <ProductCard product={result.product} />}
       </>
     );
   }
@@ -167,22 +110,20 @@ function Result({ result }) {
 }
 
 function Verification({ code, source, onRetry }) {
-  const labelName = LABEL_NAMES[source];
   const checkCode = isComplete(code);
   const invalid = code !== null && !checkCode;
-  const readLabel = code === null && Boolean(labelName);
   const [elapsed, setElapsed] = useState(false);
   const [result, setResult] = useState(null);
   const [error, setError] = useState("");
   const autoChecked = useRef(false);
 
   useEffect(() => {
-    if (!checkCode && !readLabel) return;
+    if (invalid) return;
     const timer = window.setTimeout(() => setElapsed(true), LOADING_MS);
     // A verification increments the scan count. Only send it once, even in Strict Mode.
     if (checkCode && !autoChecked.current) {
       autoChecked.current = true;
-      verifyProductCodeApi(code, source).then((response) => {
+      verifyProductCodeApi(code, LABEL_QR_SLUGS.includes(source) ? source : "").then((response) => {
         const data = response?.data?.data;
         if (!data?.status || (data.code && data.code !== code)) {
           setError(CHECK_ERROR);
@@ -192,21 +133,24 @@ function Verification({ code, source, onRetry }) {
       }).catch((err) => setError(err?.response?.data?.message || CHECK_ERROR));
     }
     return () => window.clearTimeout(timer);
-  }, [checkCode, readLabel, code, source]);
+  }, [checkCode, invalid, code, source]);
 
-  if (!checkCode && (!readLabel || elapsed)) {
-    return <VerificationStart labelName={labelName} invalid={invalid} />;
-  }
-  if (!elapsed || (!result && !error)) {
+  if (invalid) return <InvalidLink invalidCode />;
+  if (!elapsed || (checkCode && !result && !error)) {
     return (
       <div className="flex flex-col items-center gap-4 text-center" role="status" aria-atomic="true">
         <ScanIcon />
         <h2 className="text-xl font-bold tracking-tight sm:text-2xl">
-          {checkCode ? "Verifying your product…" : "Reading product label…"}
+          {checkCode ? "Verifying your product…" : "Checking QR code link…"}
         </h2>
-        {checkCode && <p className="text-sm text-text-light">Sticker code <b className="text-text">{code}</b></p>}
       </div>
     );
+  }
+  if (!checkCode) {
+    // Shared QR destinations identify a storefront link. Only a sticker code identifies a pack.
+    const official = ["https://ragnutrition.in", "https://www.ragnutrition.in"].includes(window.location.origin);
+    const knownLabel = !source || LABEL_QR_SLUGS.includes(source);
+    return (official || import.meta.env.DEV) && knownLabel ? <Confirmation /> : <InvalidLink />;
   }
   if (error) {
     return (
@@ -222,8 +166,7 @@ function Verification({ code, source, onRetry }) {
 export default function Verify() {
   const [params] = useSearchParams();
   const [attempt, setAttempt] = useState(0);
-  const from = (params.get("from") || "").toLowerCase();
-  const source = Object.hasOwn(LABEL_NAMES, from) ? from : "";
+  const source = (params.get("from") || "").toLowerCase();
   const code = params.has("code") ? normalizeCode(params.get("code")) : null;
 
   return (
@@ -241,7 +184,6 @@ export default function Verify() {
             <span>Verify product</span>
           </nav>
           <h1>Product verification</h1>
-          {source && <p>Gomzi Nutrition · {LABEL_NAMES[source]}</p>}
         </div>
       </section>
 

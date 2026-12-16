@@ -26,13 +26,6 @@
     animation: verify-sweep 1s ease-in-out infinite alternate;
   }
 
-  .verify-reveal > .verify-scanner::before,
-  .verify-reveal > .verify-scanner::after {
-    animation-iteration-count: 2;
-    animation-fill-mode: none;
-    opacity: 0;
-  }
-
   .verify-shield::before {
     animation: verify-ripple 850ms ease-out 420ms both;
   }
@@ -61,13 +54,12 @@
 }
 
 @keyframes verify-spin {
-  from { opacity: 1; }
-  to { opacity: 1; transform: rotate(360deg); }
+  to { transform: rotate(360deg); }
 }
 
 @keyframes verify-sweep {
-  from { opacity: 1; transform: translateY(-22px); }
-  to { opacity: 1; transform: translateY(22px); }
+  from { transform: translateY(-22px); }
+  to { transform: translateY(22px); }
 }
 
 @keyframes verify-draw {

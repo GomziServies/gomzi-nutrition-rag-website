@@ -3,6 +3,7 @@ import NotFound, { RouteError } from "../pages/NotFound";
 import { createBrowserRouter, Navigate, useLocation } from "react-router-dom";
 import Wrapper from "../HOC/Wrapper";
 import Landing from "../pages/Landing";
+import { LABEL_QR_SLUGS } from "../config/productLabels";
 const Allproducts = lazy(() => import("../pages/Allproducts"));
 const Deals = lazy(() => import("../pages/Deals"));
 const WholesaleB2B = lazy(() => import("../pages/WholesaleB2B"));
@@ -38,7 +39,6 @@ const ShopRedirect = () => {
 
 // The QR codes printed on the tablet/capsule labels open ragnutrition.in/<slug>. Those labels are already printed,
 // so each slug sends the customer to the product verification page, remembering which label was scanned.
-const LABEL_QR_SLUGS = ["biotin", "calcium", "d3-k2", "liver", "multivitamin", "omega-3", "pcos", "vitamin-c"];
 const LabelQrRedirect = ({ slug }) => {
   const { search } = useLocation();
   const params = new URLSearchParams(search);
