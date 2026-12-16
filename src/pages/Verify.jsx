@@ -44,13 +44,19 @@ function VerifiedIcon() {
   );
 }
 
-function Confirmation({ pack = false }) {
+export function Confirmation({ pack = false, children }) {
   return (
-    <div className="flex flex-col items-center gap-4 text-center" role="status" aria-atomic="true">
-      <VerifiedIcon />
-      <h2 className="verify-reveal text-xl font-bold tracking-tight text-green-700 sm:text-2xl">
-        {pack ? "Your product is verified" : "Your product link is verified"}
-      </h2>
+    <div className="flex flex-col items-center gap-4 text-center">
+      <div className="flex flex-col items-center gap-4 text-center" role="status" aria-atomic="true">
+        <VerifiedIcon />
+        <h2 className="verify-reveal text-xl font-bold tracking-tight text-green-700 sm:text-2xl">
+          {pack ? "Your product is verified" : "Your product link is verified"}
+        </h2>
+      </div>
+      {children}
+      <Link to="/" className="site-button verify-reveal mt-2" style={{ animationDelay: "350ms" }}>
+        Back to Home
+      </Link>
     </div>
   );
 }
@@ -71,10 +77,9 @@ function Result({ result }) {
   if (result.status === "genuine" || result.status === "repeat") {
     const repeat = result.status === "repeat";
     return (
-      <>
-        <Confirmation pack />
+      <Confirmation pack>
         {repeat && (
-          <div className="flex gap-3 mt-5 p-4 rounded-xl bg-[#fffbeb] border border-[#fde68a] text-sm leading-6" role="alert">
+          <div className="flex gap-3 mt-1 p-4 rounded-xl bg-[#fffbeb] border border-[#fde68a] text-left text-sm leading-6" role="alert">
             <ShieldAlert className="w-5 h-5 text-[#b45309] shrink-0 mt-0.5" aria-hidden />
             <p>
               This code was first verified on <b>{formatDate(result.first_verified_at, true)}</b> and has been checked{" "}
@@ -83,7 +88,7 @@ function Result({ result }) {
             </p>
           </div>
         )}
-      </>
+      </Confirmation>
     );
   }
 

@@ -14,7 +14,7 @@ test("verification links never show a demo or a verified pack before the API res
     oxc: { jsx: { runtime: "automatic" } },
   });
   t.after(() => server.close());
-  const { default: Verify } = await server.ssrLoadModule("/src/pages/Verify.jsx");
+  const { default: Verify, Confirmation } = await server.ssrLoadModule("/src/pages/Verify.jsx");
 
   // Server rendering captures the first paint without running effects or submitting a real code.
   function render(url) {
@@ -33,4 +33,11 @@ test("verification links never show a demo or a verified pack before the API res
   assert.match(pending, /Verifying your product/);
   assert.match(render("/verify?code="), /role="alert"/);
   assert.match(render("/verify?code=CP7K3MEXTRA"), /role="alert"/);
+
+  // Verified confirmation cards link back to the homepage.
+  for (const pack of [false, true]) {
+    const card = renderToStaticMarkup(createElement(MemoryRouter, null, createElement(Confirmation, { pack })));
+    assert.match(card, /<a[^>]*href="\/"[^>]*>Back to Home<\/a>/);
+    assert.match(card, pack ? /Your product is verified/ : /Your product link is verified/);
+  }
 });
