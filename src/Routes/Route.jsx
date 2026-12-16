@@ -28,11 +28,22 @@ const RefundPolicy = lazy(() => import("../pages/About/ReturnsPolicy"));
 const ShippingPolicy = lazy(() => import("../pages/About/DeliveryPolicy"));
 const CategoriesSection = lazy(() => import("../pages/Categories"));
 const GymOffers = lazy(() => import("../pages/GymOffers"));
+const Verify = lazy(() => import("../pages/Verify"));
 
 // Shared referral links use /shop?coupon_code=XYZ — send them to the product catalogue, keeping the query.
 const ShopRedirect = () => {
   const { search } = useLocation();
   return <Navigate to={`/gomzi-supplement${search}`} replace />;
+};
+
+// The QR codes printed on the tablet/capsule labels open ragnutrition.in/<slug>. Those labels are already printed,
+// so each slug sends the customer to the product verification page, remembering which label was scanned.
+const LABEL_QR_SLUGS = ["biotin", "calcium", "d3-k2", "liver", "multivitamin", "omega-3", "pcos", "vitamin-c"];
+const LabelQrRedirect = ({ slug }) => {
+  const { search } = useLocation();
+  const params = new URLSearchParams(search);
+  params.set("from", slug);
+  return <Navigate to={`/verify?${params.toString()}`} replace />;
 };
 
 export const Route = createBrowserRouter([
@@ -44,6 +55,8 @@ export const Route = createBrowserRouter([
       { path: "/wholesale", element: <WholesaleB2B /> },
       { path: "/deals", element: <Deals /> },
       { path: "/gym-offers", element: <GymOffers /> },
+      { path: "/verify", element: <Verify /> },
+      ...LABEL_QR_SLUGS.map((slug) => ({ path: `/${slug}`, element: <LabelQrRedirect slug={slug} /> })),
       { path: "*", element: <NotFound /> },
       {
         path: "/",
